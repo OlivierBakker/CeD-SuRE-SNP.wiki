@@ -29,9 +29,9 @@ Note: I used a locally installed version of cutadapt defined in the `CUTADAPT` v
 
 ### 1.2 Counting barcodes
 
-The second step is simply counting how many times each barcode occurs in the data. This is done in [cDNA-make_barcode_counts.sh](https://github.com/OlivierBakker/CeD-SuRE-SNP/blob/master/1_cDNA/1_make_bacode_counts/cDNA-make_barcode_counts.sh). The script takes two arguments. 1. The path to the folder containing the info.gz files generated in step 1.1 and 2: the output folder. For sanity sake I would put the output folder to `output/<sample_name>`
+The second step is simply counting how many times each barcode occurs in the data. This is done in [cDNA-make_barcode_counts.sh](https://github.com/OlivierBakker/CeD-SuRE-SNP/blob/master/pipeline/1_cDNA/1_make_bacode_counts/cDNA-make_barcode_counts.sh). The script takes two arguments. 1. The path to the folder containing the info.gz files generated in step 1.1 and 2: the output folder. For sanity sake I would put the output folder to `output/<sample_name>`
 
-The actual counting is done using iPCR-Tools -T MakeBarcodeCounts. The advantage to this is that I have found it to be quite a lot speedier than `sort <barcodes> | uniq -c`. Another advantage is that it outputs a barcode histogram
+The actual counting is done using IPCRTools -T MakeBarcodeCounts. The advantage to this is that I have found it to be quite a lot speedier than `sort <barcodes> | uniq -c`. Another advantage is that it outputs a barcode histogram
 
 #### Input
 
