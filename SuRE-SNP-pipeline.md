@@ -35,7 +35,7 @@ and add the software to your `PATH` manually, or build a [conda](https://docs.co
 
 Note: In scripts using `cutadapt` I manually set a variable `CUTADAPT` in the script, you will need to override this. This is very ugly, I'll try to fix this asap. Check [here](https://github.com/OlivierBakker/CeD-SuRE-SNP/issues/6) for updates on this. 
 
-Java libraries are detailed in the [build.gradle](https://github.com/OlivierBakker/CeD-SuRE-SNP/blob/master/pipeline/iPCR-tools/build.gradle) file of the iPCR-tools project. This can be imported manually in gradle or in most modern IDE's
+Java libraries are detailed in the [build.gradle](https://github.com/OlivierBakker/CeD-SuRE-SNP/blob/master/pipeline/iPCR-tools/build.gradle) file of the iPCR-tools project. This can be imported manually in gradle or in most modern IDE's. If you are just running the pipeline you don't need to worry about it. A pre-built jar with dependencies can be found [here](https://github.com/OlivierBakker/CeD-SuRE-SNP/blob/master/pipeline/iPCR-tools/build/libs/IPCRTools-1.0-SNAPSHOT-all.jar)
 
 #### Dependencies
 | Software | Version |
