@@ -1,13 +1,13 @@
 # Introduction
 Welcome to the CeD-SuRE-SNP wiki! Here I will outline the steps we applied to convert multiplexed SuRE data to an analyzable format.
 
-The pipeline runs in two stages. First the expression data of the barcodes is processed into counts. In the pipeline scripts relating to this process have the tag `cDNA`. The steps in this part are as follows:
+The pipeline runs in two stages. First the expression data of the barcodes is processed into counts. In the pipeline scripts relating to this process have the tag `cDNA` and is detailed [here](https://github.com/OlivierBakker/CeD-SuRE-SNP/wiki/SuRE-SNP-pipeline:-cDNA). The steps in this part are as follows:
 
 1. Trimming adapter sequences
 2. Counting barcodes
 3. (Optional) Barcode complexity curve
 
- The second part of the process is a bit more complex and has the tag `iPCR`. This stage involves:
+The second part of the process is a bit more complex and has the tag `iPCR` and is detailed [here](https://github.com/OlivierBakker/CeD-SuRE-SNP/wiki/SuRE-SNP-pipeline:-iPCR). This stage involves:
 
 1. de-multiplexing the SuRE data based on donor
 2. performing rudimentary QC and alignment to a reference genome
@@ -16,6 +16,10 @@ The pipeline runs in two stages. First the expression data of the barcodes is pr
 5. performing peak-calling  
 6. performing genotyping of the iPCR fragments
 
+There are also some standalone tools that may be use full outside the scope of SuRE-SNP. 
+
+1. Enrichment of genomic regions
+2. Generation of a fine-mapping table that accepts dynamic input
 
 # Setup
 
