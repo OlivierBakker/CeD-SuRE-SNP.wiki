@@ -16,7 +16,7 @@ The second part of the process is a bit more complex and has the tag `iPCR` and 
 5. performing peak-calling  
 6. performing genotyping of the iPCR fragments
 
-There are also some standalone tools that may be use full outside the scope of SuRE-SNP. 
+There are also some standalone tools that may be use full outside the scope of SuRE-SNP, those are detailed [here](https://github.com/OlivierBakker/CeD-SuRE-SNP/wiki/SuRE-SNP-pipeline:-standalone-tools). 
 
 1. Enrichment of genomic regions
 2. Generation of a fine-mapping table that accepts dynamic input
