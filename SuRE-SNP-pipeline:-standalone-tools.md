@@ -38,19 +38,19 @@ Calculate if a set of genomic regions (query) is enriched for overlapping anothe
 ## CreateExcel: Fine-map SNPs based on dynamically provided information
 
 Creates an excel sheet for a list of variants with summary statistics. Variants of interest are assumed to be in the input VCF which is used to extract variant information. Variant annotations are then added using -v. Region annotations (e.g. peaks etc) are added with -r. 
-To supply a variant or region annotation do as follows. -r <name>=/path/to/region_file.bed or -v <name>=/path/to/variant_file.txt. region_file.bed should have the first 3 columns as standard bed format, the rest should be interpreted dynamically. variant_file.txt should contain variant IDs matching the -i vcf file on the first column, then the rest should be interepreted dynamically. <name> is used to seperate the results in seperate tabs, for instance if you want to annotate multiple GWASs in seperate tabs. 
+To supply a variant or region annotation do as follows. `-r <name>=/path/to/region_file.bed` or `-v <name>=/path/to/variant_file.txt`. `region_file.bed` should have the first 3 columns as standard bed format, the rest should be interpreted dynamically. `variant_file.txt` should contain variant IDs matching the `-i` vcf file on the first column, the rest of the columns should be interpreted dynamically. `<name>` is used to seperate the results in seperate tabs, for instance if you want to annotate multiple GWASs in seperate tabs use `-v GWAS1=/path/gwas1.txt -v GWAS2=/path/gwas2.txt`. 
 
 To add an annotation to all tabs use the <name> "AllSheets"
 
 Variants are assumed to be bi-allelic, but can be SNP or INDEL.
 
-To use LD proxies for the variant annotations add the prefix "UseLd" to the <name>. So for example, "UseLdAllSheets=my_gwas.txt" would annotate the variants in -i with GWAS information from my_gwas.txt while using LD proxies. The paramters for the window and LD r2 can be tweaked with the -ldr, -ldt and -ldw options.
+To use LD proxies for the variant annotations add the prefix `"UseLd"` to the `<name>`. So for example, `"UseLdAllSheets=my_gwas.txt"` would annotate the variants in `-i` with GWAS information from `my_gwas.txt` while using LD proxies. The paramters for the window and LD r2 can be tweaked with the `-ldr, -ldt and -ldw` options.
 
-To restrict analysis to a set of regions use the option -rf which accepts a 3 col bed file with the regions of interest.
+To restrict analysis to a set of regions use the option `-rf` which accepts a 3 col bed file with the regions of interest.
 
-Note, it is not recommended to input millions of variants in the -i VCF as the output is an excel sheet, and this does not handle that well. Use either -rf to limit the search space or pre-filter the VCF in -i to for instance, only significant variants. Note the -i VCF is not used to search for LD proxies, so filtering -i will not impact the search for LD proxies.
+Note, it is not recommended to input millions of variants in the `-i` VCF as the output is an excel sheet, and this does not handle that well. Use either `-rf` to limit the search space or pre-filter the VCF in `-i` to for instance, only significant variants. Note the `-i` VCF is not used to search for LD proxies, so filtering `-i` will not impact the search for LD proxies.
 
-If -e is specified, annotations for closest gene and TSS will be added.
+If `-e` is specified, annotations for closest gene and TSS will be added.
 
 ```
  -e,--ensembl <path/to/file>                             (ENSEMBL) genes file, needs to be formatted with the following columns in order.First line is assumed to be the header. Subsequent columns are interpreted as additional annotations Gene stable ID;Gene stable ID version;Transcript stable ID;Gene start (bp);Gene end (bp);Transcript start (bp);Transcript end (bp);Strand;Karyotype band;Gene name;Gene type;Chromosome/scaffold name;<Additional annotations>
@@ -63,7 +63,7 @@ If -e is specified, annotations for closest gene and TSS will be added.
  -r,--region-annot <<name>=<path/to/file>>               3 + n col BED (optionally tabixed with .bgz) with region info to annotate with. Subsequent columns will be interpreted as strings. To annotate all sheets with this file use "AllSheets" as the name
  -rf,--region-filter <path/to/file.bed>                  BED formatted file with regions to include
  -T,--tool <arg>
- -v,--variant-annot <<name>=<path/to/file[.*|.bgz]>>     File with variant info to annotate with. First column must be rsIDs. Subseqeunt columns must be numeric. To annotate all sheets this file use "AllSheets" as the name
+ -v,--variant-annot <<name>=<path/to/file[.*|.bgz]>>     File with variant info to annotate with. First column must be rsIDs. To annotate all sheets this file use "AllSheets" as the name
 
 
 ```
