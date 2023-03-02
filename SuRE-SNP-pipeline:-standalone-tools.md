@@ -52,6 +52,11 @@ Note, it is not recommended to input millions of variants in the `-i` VCF as the
 
 If `-e` is specified, annotations for closest gene and TSS will be added.
 
+
+Depending on the annotation files used, multiple rows for the same variant may be added. For instance, if using eQTL information a single SNP may have multiple eQTL. In this case an extra row is added for each eQTL. If this is undersired behaviour, you can pre-collapse your eQTL file in whatever way you want to ensure there is only one row per variant. Note the eQTL is just an example here, the same goes for any annotation file with non-unique entries.
+
+To keep track of which information stems from the same variant, the ID column is used which represents a unique target from the VCF specified in `-i`
+
 ```
  -e,--ensembl <path/to/file>                             (ENSEMBL) genes file, needs to be formatted with the following columns in order.First line is assumed to be the header. Subsequent columns are interpreted as additional annotations Gene stable ID;Gene stable ID version;Transcript stable ID;Gene start (bp);Gene end (bp);Transcript start (bp);Transcript end (bp);Strand;Karyotype band;Gene name;Gene type;Chromosome/scaffold name;<Additional annotations>
  -h,--help                                               Print usage
