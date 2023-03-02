@@ -37,18 +37,26 @@ Calculate if a set of genomic regions (query) is enriched for overlapping anothe
 
 ## CreateExcel: Fine-map SNPs based on dynamically provided information
 
-Creates an excel sheet for a list of variants with summary statistics. Variants of interest are assumed to be in the input VCF which is used to extract variant information. Variant annotations are then added using -v. Region annotations (e.g. peaks etc) are added with -r. 
-To supply a variant or region annotation do as follows. `-r <name>=/path/to/region_file.bed` or `-v <name>=/path/to/variant_file.txt`. `region_file.bed` should have the first 3 columns as standard bed format, the rest should be interpreted dynamically. `variant_file.txt` should contain variant IDs matching the `-i` vcf file on the first column, the rest of the columns should be interpreted dynamically. `<name>` is used to seperate the results in seperate tabs, for instance if you want to annotate multiple GWASs in seperate tabs use `-v GWAS1=/path/gwas1.txt -v GWAS2=/path/gwas2.txt`. 
+Creates an excel sheet for a list of variants specified in a VCF annotated with variant id based or bed based annotations. Variants of interest are specified in the input VCF `-i` which is used to extract variant information. This VCF can be sites only to improve speed and memory usage. Variants are assumed to be bi-allelic, but can be SNP or INDEL.
 
-To add an annotation to all tabs use the <name> "AllSheets"
+Variant annotations are then added using -v. Region annotations (e.g. peaks etc) are added with -r. To supply a variant or region annotation do as follows. 
 
-Variants are assumed to be bi-allelic, but can be SNP or INDEL.
+`-r <name>=/path/to/region_file.bed` 
+or
 
-To use LD proxies for the variant annotations add the prefix `"UseLd"` to the `<name>`. So for example, `"UseLdAllSheets=my_gwas.txt"` would annotate the variants in `-i` with GWAS information from `my_gwas.txt` while using LD proxies. The paramters for the window and LD r2 can be tweaked with the `-ldr, -ldt and -ldw` options.
+`-v <name>=/path/to/variant_file.txt`.
+
+`region_file.bed` should have the first 3 columns as standard bed format, the rest should be interpreted dynamically. `variant_file.txt` should contain variant IDs matching the `-i` vcf file on the first column, the rest of the columns should be interpreted dynamically. `<name>` is used to seperate the results in seperate tabs, for instance if you want to annotate multiple GWASs in seperate tabs use `-v GWAS1=/path/gwas1.txt -v GWAS2=/path/gwas2.txt`. To add an annotation to all tabs use the <name> "AllSheets"
+
+To use LD proxies of the variants specified in `-i` to link to the annotations specified in `-v` add the prefix `"UseLd"` to the `<name>`. So for example
+
+`"UseLdAllSheets=my_gwas.txt"` 
+
+would annotate the variants in `-i` with GWAS information from `my_gwas.txt` while using LD proxies. The paramters for the window and LD r2 can be tweaked with the `-ldr, -ldt and -ldw` options.
 
 To restrict analysis to a set of regions use the option `-rf` which accepts a 3 col bed file with the regions of interest.
 
-Note, it is not recommended to input millions of variants in the `-i` VCF as the output is an excel sheet, and this does not handle that well. Use either `-rf` to limit the search space or pre-filter the VCF in `-i` to for instance, only significant variants. Note the `-i` VCF is not used to search for LD proxies, so filtering `-i` will not impact the search for LD proxies.
+Note, it is not recommended to input millions of variants in the `-i` VCF as the output is an excel sheet, and this does not handle that well. Use either `-rf` to limit the search space or pre-filter the VCF in `-i` to for instance, only significant variants of interest. Note the `-i` VCF is not used to search for LD proxies, so filtering `-i` will not impact the search for LD proxies.
 
 If `-e` is specified, annotations for closest gene and TSS will be added. This will be appened as the last columns of the sheet. Annotations provided are the ensembl id, gene symbol, gene biotype and the type of SNP overlap (EXON, INTRON, GENE_BODY, CLOSEST_TSS or EXTERNAL). In theory GENE_BODY and EXTERNAL are edge cases that should not occur in a properly formatted ensembl file with transcript information. If transcript information is not available all overlaps will be put as GENE_BODY. It is possible to add any other gene specific information to this file as well (for instance, expression levels), as long as the required columns listed below are present in that order first. 
 
