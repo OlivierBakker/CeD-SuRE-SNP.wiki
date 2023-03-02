@@ -50,8 +50,7 @@ To restrict analysis to a set of regions use the option `-rf` which accepts a 3 
 
 Note, it is not recommended to input millions of variants in the `-i` VCF as the output is an excel sheet, and this does not handle that well. Use either `-rf` to limit the search space or pre-filter the VCF in `-i` to for instance, only significant variants. Note the `-i` VCF is not used to search for LD proxies, so filtering `-i` will not impact the search for LD proxies.
 
-If `-e` is specified, annotations for closest gene and TSS will be added.
-
+If `-e` is specified, annotations for closest gene and TSS will be added. This will be appened as the last columns of the sheet. Annotations provided are the ensembl id, gene symbol, gene biotype and the type of SNP overlap (EXON, INTRON, GENE_BODY, CLOSEST_TSS or EXTERNAL). In theory GENE_BODY and EXTERNAL are edge cases that should not occur in a properly formatted ensembl file with transcript information. If transcript information is not available all overlaps will be put as GENE_BODY. It is possible to add any other gene specific information to this file as well (for instance, expression levels), as long as the required columns listed below are present in that order first. 
 
 Depending on the annotation files used, multiple rows for the same variant may be added. For instance, if using eQTL information a single SNP may have multiple eQTL. In this case an extra row is added for each eQTL. If this is undersired behaviour, you can pre-collapse your eQTL file in whatever way you want to ensure there is only one row per variant. Note the eQTL is just an example here, the same goes for any annotation file with non-unique entries.
 
